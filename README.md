@@ -44,3 +44,10 @@ cost of requiring the caller to know the alphabet up front.
   boundary check rejects them early.
 - An empty sequence with an empty alphabet constructs an empty tree; all
   quantile queries on it raise `ValueError`.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
